@@ -1,0 +1,19 @@
+# Build outputs and vendored sources
+artifacts/
+sources/
+
+# Compiled binaries and intermediates
+*.o
+*.a
+*.so
+*.stripped
+*.secret
+*.pem
+*.crt
+*.key
+
+# Python / OS / IDE
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

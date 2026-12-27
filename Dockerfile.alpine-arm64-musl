@@ -1,0 +1,22 @@
+FROM --platform=linux/arm64 alpine:3.20
+
+RUN apk add --no-cache \
+      build-base \
+      autoconf \
+      automake \
+      libtool \
+      pkgconf \
+      openssl-dev \
+      openssl-libs-static \
+      vo-amrwbenc-dev \
+      zlib-dev \
+      zlib-static \
+      linux-headers \
+      patch \
+      python3 \
+      file \
+      binutils \
+      iproute2 \
+      openssl
+
+WORKDIR /work
