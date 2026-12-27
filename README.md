@@ -42,3 +42,10 @@ sh scripts/build_openwrt_musl_tls_ca.sh
 # Or for fast incremental rebuilds once static libs are cached:
 sh scripts/fast_rebuild_openwrt_musl.sh
 ```
+## Contributors
+
+Thanks to everyone who contributed to this project!
+
+- **[Pratap Rana](https://github.com/pratap-rana)** — Project Creator & Maintainer
+
+Contributions, bug reports, and suggestions are welcome!
