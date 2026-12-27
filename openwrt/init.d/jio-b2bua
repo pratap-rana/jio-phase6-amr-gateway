@@ -1,0 +1,47 @@
+#!/bin/sh /etc/rc.common
+
+USE_PROCD=1
+START=95
+STOP=10
+
+CONF="/etc/jio-voice/jio-b2bua.conf"
+BIN="/usr/bin/jio_phase6_b2bua"
+
+start_service() {
+    [ -x "$BIN" ] || return 1
+
+    if [ -x /usr/bin/jio-auto-provision.sh ]; then
+        /usr/bin/jio-auto-provision.sh || logger -t jio-b2bua "WARN: auto-provision failed, using cached config"
+    fi
+
+    [ -r "$CONF" ] || return 1
+    . "$CONF"
+
+    [ -r "$LOCAL_AUTH_PASS_FILE" ] || { logger -t jio-b2bua "FATAL: Missing $LOCAL_AUTH_PASS_FILE"; return 1; }
+    [ -r "$TLS_CA_FILE" ] || { logger -t jio-b2bua "FATAL: Missing $TLS_CA_FILE"; return 1; }
+
+    procd_open_instance
+    procd_set_param command "$BIN"
+    procd_set_param env \
+        "BIND_IP=$BIND_IP" \
+        "LOCAL_PORT=$LOCAL_PORT" \
+        "RTP_PORT=$RTP_PORT" \
+        "LOCAL_ALLOW_IP=$LOCAL_ALLOW_IP" \
+        "LOCAL_AUTH_USER=$LOCAL_AUTH_USER" \
+        "LOCAL_AUTH_PASS_FILE=$LOCAL_AUTH_PASS_FILE" \
+        "TLS_VERIFY=$TLS_VERIFY" \
+        "TLS_CA_FILE=$TLS_CA_FILE" \
+        "UP_PROXY=$UP_PROXY" \
+        "SIP_PASSWORD_FILE=$SIP_PASSWORD_FILE" \
+        "PUBLIC_ID=$PUBLIC_ID" \
+        "SIP_AUTH_USER=$SIP_AUTH_USER" \
+        "SIP_REALM=$SIP_REALM" \
+        "UP_REG_URI=$UP_REG_URI" \
+        "UUID=$UUID" \
+        "LOG_LEVEL=$LOG_LEVEL" \
+        "DEST_TO_UPSTREAM_TMPL=$DEST_TO_UPSTREAM_TMPL"
+    procd_set_param respawn 3600 5 5
+    procd_set_param stdout 1
+    procd_set_param stderr 1
+    procd_close_instance
+}
