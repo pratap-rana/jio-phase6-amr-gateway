@@ -47,5 +47,10 @@ sh scripts/fast_rebuild_openwrt_musl.sh
 Thanks to everyone who contributed to this project!
 
 - **[Pratap Rana](https://github.com/pratap-rana)** — Project Creator & Maintainer
+  - Jio IMS SIP integration
+  - AMR-NB / AMR-WB gateway development
+  - OpenWrt router deployment
+  - IP Phone integration and testing (Yealink SIP-T31P)
+  - SIP call testing and troubleshooting
 
 Contributions, bug reports, and suggestions are welcome!
